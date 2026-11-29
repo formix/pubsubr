@@ -13,6 +13,14 @@ SUPPORTED_MESSAGE_VERSIONS
 
 MESSAGE_MAGIC_NUMBER
 }
+\value{
+`MESSAGE_FORMAT_VERSION` is an integer scalar (currently `1L`) giving the
+version of the binary message format written by this package.
+`SUPPORTED_MESSAGE_VERSIONS` is an integer vector listing every format
+version this package can read.
+`MESSAGE_MAGIC_NUMBER` is a numeric scalar (`0x504D5347`) written at the
+start of each serialized message to identify the format.
+}
 \description{
 `MESSAGE_FORMAT_VERSION` is the current binary format version,
 `SUPPORTED_MESSAGE_VERSIONS` the versions that can be read, and

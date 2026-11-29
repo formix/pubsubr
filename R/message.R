@@ -7,6 +7,14 @@
 #' `MESSAGE_MAGIC_NUMBER` the magic number identifying the format
 #' (`"PMSG"` in ASCII).
 #'
+#' @return
+#' `MESSAGE_FORMAT_VERSION` is an integer scalar (currently `1L`) giving the
+#' version of the binary message format written by this package.
+#' `SUPPORTED_MESSAGE_VERSIONS` is an integer vector listing every format
+#' version this package can read.
+#' `MESSAGE_MAGIC_NUMBER` is a numeric scalar (`0x504D5347`) written at the
+#' start of each serialized message to identify the format.
+#'
 #' @examples
 #' MESSAGE_FORMAT_VERSION
 #' SUPPORTED_MESSAGE_VERSIONS
