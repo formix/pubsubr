@@ -62,7 +62,12 @@ get_base_dir <- function() {
       return(candidate)
     }
   }
-  getwd()
+  # Never fall back to the working directory: set PUBSUB_HOME instead.
+  stop(
+    "no temporary directory found; set the PUBSUB_HOME environment variable ",
+    "to a writable directory",
+    call. = FALSE
+  )
 }
 
 #' Check if a process with the given PID is currently running

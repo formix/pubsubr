@@ -37,7 +37,7 @@ test_that("get_base_dir defaults to a pubsub directory in /dev/shm or the temp d
   expect_equal(get_base_dir(), "/some/tmp/pubsub")
 })
 
-test_that(".gettempdir follows the environment, then known directories, then getwd", {
+test_that(".gettempdir follows the environment, then known directories, else errors", {
   withr::local_envvar(TMPDIR = "/a/", TEMP = "/b", TMP = "/c")
   expect_equal(.gettempdir(), "/a")
 
@@ -52,7 +52,7 @@ test_that(".gettempdir follows the environment, then known directories, then get
   expect_equal(.gettempdir(), "/var/tmp")
 
   local_mocked_bindings(dir.exists = function(paths) FALSE, .package = "base")
-  expect_equal(.gettempdir(), getwd())
+  expect_error(.gettempdir(), "set the PUBSUB_HOME")
 })
 
 test_that("is_process_running tells live processes from dead and invalid pids", {
