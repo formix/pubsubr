@@ -1,3 +1,13 @@
+# pubsubr 1.0.4
+
+* Resubmission addressing CRAN review comments:
+  * Software names in the DESCRIPTION are in single quotes.
+  * `MESSAGE_FORMAT_VERSION`, `SUPPORTED_MESSAGE_VERSIONS` and
+    `MESSAGE_MAGIC_NUMBER` now have a `\value` section in their documentation.
+  * The default storage directory no longer falls back to the working
+    directory. If no temporary directory is found, the package stops with an
+    error asking the user to set `PUBSUB_HOME`.
+
 # pubsubr 1.0.3
 
 * Fix the invalid file URI reported by CRAN: the README now links to

@@ -1,9 +1,19 @@
 ## Resubmission
 
-This is a resubmission of pubsubr 1.0.3. CRAN reported an invalid file URI
-(`LICENSE.md` linked from `README.md`). The README now uses an absolute URL to
-`LICENSE.md` on GitHub, since that file is excluded from the package tarball.
-The version was bumped from 1.0.2 to 1.0.3 for the resubmission.
+This is a resubmission of pubsubr 1.0.3, addressing the review comments on
+that submission:
+
+* Software names in the Description are in single quotes ('R', 'Python').
+* The `\value` section was added to `message-constants.Rd`
+  (`MESSAGE_FORMAT_VERSION`, `SUPPORTED_MESSAGE_VERSIONS`,
+  `MESSAGE_MAGIC_NUMBER`).
+* The default storage directory is no longer the working directory. It is
+  `PUBSUB_HOME` if set, otherwise `/dev/shm/pubsub` on Linux (a tmpfs, the
+  standard in-memory temporary file system), otherwise a folder in the system
+  temporary directory. If none exists, the package stops with an error asking
+  the user to set `PUBSUB_HOME`.
+
+The version was bumped from 1.0.3 to 1.0.4 for the resubmission.
 
 ## Test environments
 
